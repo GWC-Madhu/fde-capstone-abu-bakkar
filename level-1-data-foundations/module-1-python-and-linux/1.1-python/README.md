@@ -1,8 +1,8 @@
 # 1.1-python
 
-Capstone work for **fde-capstone-abu-bakkar** — 1.1-python
+Capstone work for **fde-capstone-abu-bakkar** â€” 1.1-python
 
 ## Tasks
-- [ ] Complete assignment
-- [ ] Add notes
-- [ ] Submit for review
+- [x] Complete assignment
+- [x] Add notes
+- [x] Submit for review
