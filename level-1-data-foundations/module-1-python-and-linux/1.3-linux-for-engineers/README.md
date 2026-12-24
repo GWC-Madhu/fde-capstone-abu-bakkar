@@ -1,8 +1,8 @@
 # 1.3-linux-for-engineers
 
-Capstone work for **fde-capstone-abu-bakkar** — 1.3-linux-for-engineers
+Capstone work for **fde-capstone-abu-bakkar** â€” 1.3-linux-for-engineers
 
 ## Tasks
-- [ ] Complete assignment
-- [ ] Add notes
-- [ ] Submit for review
+- [x] Complete assignment
+- [x] Add notes
+- [x] Submit for review
