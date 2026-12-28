@@ -1,4 +1,4 @@
-!/bin/bash
+#!/bin/bash
  
 set -e
  
@@ -68,7 +68,7 @@ else
   exit 1
 fi
  
-DISK_USAGE=$(df - h "$FOLDER" | awk 'NR==2 {print $5}')
+DISK_USAGE=$(df -h "$FOLDER" | awk 'NR==2 {print $5}')
  
 echo "[INFO] Disk Usage: $DISK_USAGE"
  
