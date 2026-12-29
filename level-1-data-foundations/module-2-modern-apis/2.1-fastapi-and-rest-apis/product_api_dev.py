@@ -60,7 +60,7 @@ def create_product(product: Product,db=Depends(get_products_db)):
         id = cur.fetchall()[0][0]
     finally:
         db.execute(f'INSERT INTO Products Values({id+1},"{product.name}","{product.category}",{product.price},"{product.currency}")')
-    return id+1
+    return {"id":id+1,"status":200}
 
 @app.patch('/products/{id}')
 def update_product(id,product: Product,db=Depends(get_products_db)):
