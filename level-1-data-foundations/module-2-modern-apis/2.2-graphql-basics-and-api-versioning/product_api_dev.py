@@ -59,7 +59,7 @@ def create_product(product: Product,db=Depends(get_products_db)):
 def update_product(id,product: Product,db=Depends(get_products_db)):
     cur = db.execute(f'SELECT * FROM Products WHERE id = {id}')
     data = cur.fetchall()
-    id, name, category, price, currency = data[0][0], data[0][1], data[0][2], data[0][3], data[0][4]
+    id, name, category, price, currency = data[0][0], data[0][1] if not product.name else product.name, data[0][2] if not product.category else product.category, data[0][3] if not product.price else product.price, data[0][4] if not product.currency else product.currency
     if data == []:
         raise HTTPException(404,"Record doesn't exist")
     db.execute(f'UPDATE Products SET name="{name}",category="{category}",price={price},currency="{currency}" WHERE id = {id}')
@@ -78,8 +78,8 @@ def overwrite_product(id,product: Product,db=Depends(get_products_db)):
     if data == []:
         raise HTTPException(404,"Record doesn't exist")
     try:
-        db.execute(f'UPDATE Products SET name={product.name},category={product.category},price={product.price},currency={product.currency} WHERE id = {id}')
-    except:
+        db.execute(f'UPDATE Products SET name="{product.name}",category="{product.category}",price="{product.price}",currency="{product.currency}" WHERE id = {id}')
+    except Exception as e:
         missing_fields = []
         if not product.name:
             missing_fields.append('name')
@@ -89,14 +89,14 @@ def overwrite_product(id,product: Product,db=Depends(get_products_db)):
             missing_fields.append('price')
         if not product.currency:
             missing_fields.append('currency')
-        raise HTTPException(400,f'Please pass the values for the following fields: {missing_fields}')
-    return f'''{
+        raise HTTPException(400,f'Please pass the values for the following fields: {missing_fields}\nError Message: {e}')
+    return {
     "id": {id},
     "name": {product.name},
     "category": {product.category},
     "price": {product.price},
     "currency": {product.currency}
-    }'''
+    }
 
 
 @app.delete('/products/{id}')
