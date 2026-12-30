@@ -59,9 +59,9 @@ def create_product(product: Product,db=Depends(get_products_db)):
 def update_product(id,product: Product,db=Depends(get_products_db)):
     cur = db.execute(f'SELECT * FROM Products WHERE id = {id}')
     data = cur.fetchall()
-    id, name, category, price, currency = data[0][0], data[0][1] if not product.name else product.name, data[0][2] if not product.category else product.category, data[0][3] if not product.price else product.price, data[0][4] if not product.currency else product.currency
     if data == []:
         raise HTTPException(404,"Record doesn't exist")
+    id, name, category, price, currency = data[0][0], data[0][1] if not product.name else product.name, data[0][2] if not product.category else product.category, data[0][3] if not product.price else product.price, data[0][4] if not product.currency else product.currency
     db.execute(f'UPDATE Products SET name="{name}",category="{category}",price={price},currency="{currency}" WHERE id = {id}')
     return {
     "id": id,
