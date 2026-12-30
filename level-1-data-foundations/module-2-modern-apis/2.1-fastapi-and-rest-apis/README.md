@@ -9,7 +9,7 @@ Capstone work for **fde-capstone-abu-bakkar** — 2.1-fastapi-and-rest-apis
 - Locate the files and open CMD there
 - Execute the following commends:
     - `python execute_first.py` (only for the first time execution)
-    - `uvicorn product_api_dev.py:app --reload`
+    - `uvicorn product_api_dev:app --reload`
 - Once the second command is executed, open the URL shown in the terminal, and add `/docs` at the end of the URL to test the API endpoints.
 
 **Checklist**
