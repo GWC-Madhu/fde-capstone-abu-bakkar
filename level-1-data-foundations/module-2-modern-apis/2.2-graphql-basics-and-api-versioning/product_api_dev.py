@@ -78,7 +78,7 @@ def overwrite_product(id,product: Product,db=Depends(get_products_db)):
     if data == []:
         raise HTTPException(404,"Record doesn't exist")
     try:
-        db.execute(f'UPDATE Products SET name="{product.name}",category="{product.category}",price="{product.price}",currency="{product.currency}" WHERE id = {id}')
+        db.execute(f'UPDATE Products SET name="{product.name}",category="{product.category}",price={product.price},currency="{product.currency}" WHERE id = {id}')
     except Exception as e:
         missing_fields = []
         if not product.name:
