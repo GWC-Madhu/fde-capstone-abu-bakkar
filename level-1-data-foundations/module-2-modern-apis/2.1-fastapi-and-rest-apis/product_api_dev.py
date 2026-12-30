@@ -62,20 +62,31 @@ def create_product(product: Product,db=Depends(get_products_db)):
         db.execute(f'INSERT INTO Products Values({id+1},"{product.name}","{product.category}",{product.price},"{product.currency}")')
     return {"id":id+1,"status":200}
 
-@app.patch('/products/{id}')
-def update_product(id,product: Product,db=Depends(get_products_db)):
-    cur = db.execute(f'SELECT * FROM Products WHERE id = {id}')
-    data = cur.fetchall()
-    id, name, category, price, currency = data[0][0], data[0][1] if not product.name else product.name, data[0][2] if not product.category else product.category, data[0][3] if not product.price else product.price, data[0][4] if not product.currency else product.currency
+@app.put('/products/{id}')
+def overwrite_product(id,product: Product,db=Depends(get_products_db)):
+    cur = db.execute(f'SELECT id FROM Products WHERE id = {id}')
+    data = cur.fetchall()[0][0]
     if data == []:
         raise HTTPException(404,"Record doesn't exist")
-    db.execute(f'UPDATE Products SET name="{name}",category="{category}",price={price},currency="{currency}" WHERE id = {id}')
+    try:
+        db.execute(f'UPDATE Products SET name="{product.name}",category="{product.category}",price={product.price},currency="{product.currency}" WHERE id = {id}')
+    except Exception as e:
+        missing_fields = []
+        if not product.name:
+            missing_fields.append('name')
+        if not product.category:
+            missing_fields.append('category')
+        if not product.price:
+            missing_fields.append('price')
+        if not product.currency:
+            missing_fields.append('currency')
+        raise HTTPException(400,f'Please pass the values for the following fields: {missing_fields}\nError Message: {e}')
     return {
-    "id": id,
-    "name": name,
-    "category": category,
-    "price": price,
-    "currency": currency
+    "id": {id},
+    "name": {product.name},
+    "category": {product.category},
+    "price": {product.price},
+    "currency": {product.currency}
     }
 
 @app.put('/products/{id}')
