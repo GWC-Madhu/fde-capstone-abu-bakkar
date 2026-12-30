@@ -91,11 +91,11 @@ def overwrite_product(id,product: Product,db=Depends(get_products_db)):
             missing_fields.append('currency')
         raise HTTPException(400,f'Please pass the values for the following fields: {missing_fields}\nError Message: {e}')
     return {
-    "id": {id},
-    "name": {product.name},
-    "category": {product.category},
-    "price": {product.price},
-    "currency": {product.currency}
+    "id": id,
+    "name": product.name,
+    "category": product.category,
+    "price": product.price,
+    "currency": product.currency
     }
 
 
